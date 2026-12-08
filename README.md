@@ -105,7 +105,7 @@ https://github.com/user-attachments/assets/4f4eb768-b2ce-4cdc-859a-20235a1dbd5d
 | **Seolyeong (Ko)** · `seolyeong` | Seol-yeong (설영). Korean, female. Fine-tuned from Qwen's stock sohee speaker on takes approved by ear. Lingus's voice. |
 | **Seolyeong (En)** · `seolyeong-en` | Seolyeong speaking English with her Korean accent kept. The same fine-tuned weights asked for English beat a cross-lingual clone of her Korean clips (12/18 vs 7/18 kept, blind). A soft, slightly shy style was picked over three alternatives; an American-English variant was tried and dropped. |
 | **Aika (En)** · `aika` | English, a long-form reading voice. Designed from a written description with Qwen's voice design model, locked by cloning the picked take, then shaped by ear: slightly lighter resonance, a nasal midrange, a trimmed low end and a touch slower. See [Shaping a voice by ear](#shaping-a-voice-by-ear). |
-| **Eggy (En)** · `eggy` | Bright and bubbly. The desktop assistant's voice. Designed from a written description, picked by ear, then locked by cloning its own approved take so it stays the same voice. |
+| **Eggy (En)** · `eggy` | Bright and bubbly. Eggy, the desktop assistant's character, speaking as herself (work narration is Aika's). Designed from a written description, picked by ear, then locked by cloning its own approved take so it stays the same voice. |
 | **Eggy (Ko)** · `eggy-ko` | The same voice speaking Korean: a cross-lingual clone from the English reference. |
 | **Sohee (Ko)** · `sohee-calm` | Stock sohee with tuned sampling. The control in blind tests and the base for fine-tuning. |
 
@@ -157,7 +157,7 @@ A local web app for everything that isn't Lingus: audiobooks, single lines, revi
 
 ![Studio — Create: type a line or upload a document, pick a voice and quality](assets/screenshots/studio-create.png)
 
-The assistant front-end is a Claude Code hook: each reply is summarised and spoken in `eggy`'s voice through the studio's HTTP API.
+The assistant front-end is a Claude Code hook: each reply is summarised and spoken through the studio's HTTP API, with two voices for two roles: work narration in `aika`, and Eggy speaking as herself in `eggy`. Each speaker has her own chime in and out, so you can tell who is talking.
 
 ---
 
