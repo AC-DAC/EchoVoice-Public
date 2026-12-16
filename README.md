@@ -137,6 +137,10 @@ The studio's biggest job: turning documents into audiobooks, end to end on the M
 ![Read view with Contents: chapters with lengths, listened ticks and resume points.](assets/screenshots/audiobook-read-contents.png)
 
 - **The player:** a waveform seek bar drawn from the real audio, ±15 s, chapter skip, 0.25–2× with pitch kept, a sleep timer and media keys. Highlights, bookmarks and notes are anchored to the text; chapters tick off as they're finished; one reading position per audiobook is kept across devices.
+- **Search:** type a few half-remembered words and get the audiobook's own paragraphs back, word for word, with the chapter and time. Playing a result is a preview, so it never moves your saved place. It matches words (SQLite full-text search). A version that also matches meaning is built but paused: in a 20-question test its best setup put the right line in the top three for 14, at about 14 seconds a question, against a target of 18.
+
+![Search in the Read view: "compassion on my nerves" typed in the side panel, with three matching paragraphs, each with Play from here and Show in text. Pride and Prejudice, chapters 1–2 (public domain).](assets/screenshots/audiobook-search.png)
+
 - **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 12B through Ollama), so an audiobook can be revisited without replaying it.
 - **Scale:** the longest so far was 6,857 lines, about 32.7 hours of audio. That's where the engineering notes below come from: the memory "leak", the 42 GB join and the streaming fix were all found narrating it.
 
@@ -158,6 +162,8 @@ A local web app for everything that isn't Lingus: audiobooks, single lines, revi
 ![Studio — Create: type a line or upload a document, pick a voice and quality](assets/screenshots/studio-create.png)
 
 The assistant front-end is a Claude Code hook: each reply is summarised and spoken through the studio's HTTP API, in two voices, `aika` for work narration and `eggy`, each with its own chime.
+
+**Read with EchoVoice** is a macOS Quick Action: select text in any app, right-click, and a small floating player reads it aloud, highlighting the words as it goes, with pause, skip and speed controls.
 
 ---
 
