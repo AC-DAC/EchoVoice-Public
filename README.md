@@ -136,15 +136,15 @@ The studio's biggest job: turning documents into audiobooks, end to end on the M
 - **Read along:** the Read view shows the chapter as a page of text, with the paragraph and the word being spoken highlighted (word timings from Whisper).
 ![Read view with Contents: chapters with lengths, listened ticks and resume points.](assets/screenshots/audiobook-read-contents.png)
 
-- **The player:** a waveform seek bar drawn from the real audio, ±15 s, chapter skip, 0.25–2× with pitch kept, a sleep timer and media keys. Highlights, bookmarks and notes are anchored to the text; chapters tick off as they're finished; one reading position per audiobook is kept across devices.
+- **The player:** a waveform seek bar drawn from the real audio, ±15 s, chapter skip, 0.25–2× with pitch kept, a sleep timer and media keys. Highlights, bookmarks and notes are anchored to the text; chapters tick off as they're finished; each listener's place is kept across their devices.
 - **Search:** type a few half-remembered words and get the audiobook's own paragraphs back, word for word, with the chapter and time. Playing a result is a preview, so it never moves your saved place. It matches words (SQLite full-text search). A version that also matches meaning is built but paused: in a 20-question test its best setup put the right line in the top three for 14, at about 14 seconds a question, against a target of 18.
 
 ![Search in the Read view: "compassion on my nerves" typed in the side panel, with three matching paragraphs, each with Play from here and Show in text. Pride and Prejudice, chapters 1–2 (public domain).](assets/screenshots/audiobook-search.png)
 
-- **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 12B through Ollama), so an audiobook can be revisited without replaying it.
+- **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 26B through Ollama), so an audiobook can be revisited without replaying it.
 - **Scale:** the longest so far was 6,857 lines, about 32.7 hours of audio. That's where the engineering notes below come from: the memory "leak", the 42 GB join and the streaming fix were all found narrating it.
 
-Documents and their audio never leave the Mac, and none of them are in any repo: tests use neutral examples.
+Documents are read, narrated and summarised on the Mac. Finished audiobooks are copied one way to a Raspberry Pi at home, so listening works while the Mac is asleep. None of them are in any repo: tests use neutral examples.
 
 ---
 
@@ -204,9 +204,10 @@ The fix is a guard rather than a reminder. Before loading a model, `render` and 
 
 ## Privacy and security
 
-- Rendering and judging run on the Mac: no cloud TTS, and document text and audio stay on the machine.
+- Rendering and judging run on the Mac: no cloud TTS, and document text and audio stay on my own machines (the Mac and the Pi).
 - The render worker binds to localhost and accepts requests only from the studio.
-- The studio has one admin, the Mac itself (loopback). It can optionally serve HTTPS to the home network as listen-only: listeners can play and read, and every change is refused (403). It has no public DNS record, so it can't be reached from outside the home network.
+- The studio has one admin, the Mac itself (loopback), and isn't reachable from outside it.
+- Listening elsewhere goes through a separate listen-only site on the Pi, with no editing code in it. It sits behind Cloudflare Tunnel and Access, and checks the signed login on every request itself: behind a tunnel every visitor seems to come from the local machine, so an address proves nothing.
 - Model weights, renders and uploaded documents are gitignored; tests use neutral examples, never the content of a real document.
 - Pre-commit hooks scan every commit for secrets and private terms before it leaves the Mac.
 
