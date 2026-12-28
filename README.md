@@ -144,7 +144,7 @@ The studio's biggest job: turning documents into audiobooks, end to end on the M
 - **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 12B through Ollama), so an audiobook can be revisited without replaying it.
 - **Scale:** the longest so far was 6,857 lines, about 32.7 hours of audio. That's where the engineering notes below come from: the memory "leak", the 42 GB join and the streaming fix were all found narrating it.
 
-Documents are read, narrated and summarised on the Mac. Finished audiobooks are copied one way to a Raspberry Pi at home, so listening works while the Mac is asleep. None of them are in any repo: tests use neutral examples.
+Documents are read, narrated and summarised on the Mac (translating one into another language uses Claude). Finished audiobooks are copied one way to a Raspberry Pi at home, so listening works while the Mac is asleep. None of them are in any repo: tests use neutral examples.
 
 ---
 
@@ -161,7 +161,7 @@ A local web app for everything that isn't Lingus: audiobooks, single lines, revi
 
 ![Studio — Create: type a line or upload a document, pick a voice and quality](assets/screenshots/studio-create.png)
 
-The assistant front-end is a Claude Code hook: each reply is summarised and spoken through the studio's HTTP API, in two voices, `aika` for work narration and `eggy`, each with its own chime.
+The assistant front-end is a Claude Code hook: each reply is summarised and spoken through the studio's HTTP API, in two voices, `aika` for work narration and `eggy`, each with its own chime. A reply written in Korean is summarised and spoken in Korean, by Seolyeong.
 
 **Read with EchoVoice** is a macOS Quick Action: select text in any app, right-click, and a small floating player reads it aloud, highlighting the words as it goes, with pause, skip and speed controls.
 
@@ -204,7 +204,7 @@ The fix is a guard rather than a reminder. Before loading a model, `render` and 
 
 ## Privacy and security
 
-- Rendering and judging run on the Mac: no cloud TTS, and document text and audio stay on my own machines (the Mac and the Pi).
+- Rendering and judging run on the Mac: no cloud TTS, and document text and audio stay on my own machines (the Mac and the Pi). The one exception is a translated edition: translating it, and checking the translation, sends its text to Claude.
 - The render worker binds to localhost and accepts requests only from the studio.
 - The studio has one admin, the Mac itself (loopback), and isn't reachable from outside it.
 - Listening elsewhere goes through a separate listen-only site on the Pi, with no editing code in it. It sits behind Cloudflare Tunnel and Access, and checks the signed login on every request itself: behind a tunnel every visitor seems to come from the local machine, so an address proves nothing.
