@@ -141,7 +141,7 @@ The studio's biggest job: turning documents into audiobooks, end to end on the M
 
 ![Search in the Read view: "compassion on my nerves" typed in the side panel, with three matching paragraphs, each with Play from here and Show in text. Pride and Prejudice, chapters 1–2 (public domain).](assets/screenshots/audiobook-search.png)
 
-- **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 26B through Ollama), so an audiobook can be revisited without replaying it.
+- **Summaries:** each chapter gets its key lessons written by a local LLM (Gemma 4 12B through Ollama), so an audiobook can be revisited without replaying it.
 - **Scale:** the longest so far was 6,857 lines, about 32.7 hours of audio. That's where the engineering notes below come from: the memory "leak", the 42 GB join and the streaming fix were all found narrating it.
 
 Documents are read, narrated and summarised on the Mac. Finished audiobooks are copied one way to a Raspberry Pi at home, so listening works while the Mac is asleep. None of them are in any repo: tests use neutral examples.
